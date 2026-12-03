@@ -845,7 +845,7 @@ class LauncherWindow(QMainWindow):
         # Interactive Tabbed Info Card (อัปเดตล่าสุด | ประกาศ | ไฟล์แพตช์)
         left_col.addSpacing(10)
         news_card = QFrame()
-        news_card.setFixedSize(380, 146)
+        news_card.setFixedSize(380, 202)
         news_card.setStyleSheet(
             "QFrame#newsCard { background-color: rgba(8, 12, 24, 185); "
             "border-radius: 12px; border: 1px solid rgba(148,163,184,42); }"
@@ -932,7 +932,7 @@ class LauncherWindow(QMainWindow):
         # Subtle clickable slide indicator dots (when multiple hero artworks exist)
         if self._canvas.slide_count > 1:
             dots_row = QHBoxLayout()
-            dots_row.setContentsMargins(2, 8, 0, 0)
+            dots_row.setContentsMargins(2, 6, 0, 0)
             dots_row.setSpacing(6)
             for s_idx in range(self._canvas.slide_count):
                 dot = QPushButton()
