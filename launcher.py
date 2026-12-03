@@ -710,18 +710,6 @@ class LauncherWindow(QMainWindow):
             b.clicked.connect(handler)
             lr.addWidget(b, 0, Qt.AlignCenter)
 
-        self.btn_open_folder = QPushButton()
-        self.btn_open_folder.setFixedSize(40, 40)
-        self.btn_open_folder.setIcon(ui_icons.svg_icon("pages", "#94A3B8", 19))
-        self.btn_open_folder.setIconSize(QSize(19, 19))
-        self.btn_open_folder.setCursor(Qt.PointingHandCursor)
-        self.btn_open_folder.setToolTip("เปิดโฟลเดอร์ติดตั้งโปรแกรม")
-        self.btn_open_folder.setStyleSheet(
-            "QPushButton { background-color: rgba(30,41,59,170); border: 1px solid rgba(148,163,184,45); border-radius: 11px; }"
-            "QPushButton:hover { background-color: rgba(51,65,85,215); border-color: #93C5FD; }"
-        )
-        self.btn_open_folder.clicked.connect(self.open_install_folder)
-        lr.addWidget(self.btn_open_folder, 0, Qt.AlignCenter)
         root.addWidget(left_rail)
 
         # === 2) Main Hero Overlay Area ===
@@ -787,28 +775,11 @@ class LauncherWindow(QMainWindow):
         )
         left_col.addWidget(brand_small)
 
-        self.lbl_version_pill = QLabel(f"  VERSION {APP_VERSION}  •  STUDIO PATCH LAUNCHER  ")
-        self.lbl_version_pill.setStyleSheet(
-            "color: #E2E8F0; background-color: rgba(37, 99, 235, 115); "
-            "border: 1px solid rgba(96, 165, 250, 145); border-radius: 11px; "
-            "padding: 2px 10px; font-size: 11px; font-weight: 600;"
-        )
-        self.lbl_version_pill.setMaximumWidth(330)
-        left_col.addWidget(self.lbl_version_pill)
-
         self.lbl_hero_title = QLabel(f"ศูนย์อัปเดตแพตช์ {APP_NAME}")
         self.lbl_hero_title.setStyleSheet(
             "color: #FFFFFF; font-size: 26px; font-weight: 700; background: transparent;"
         )
         left_col.addWidget(self.lbl_hero_title)
-
-        self.lbl_hero_sub = QLabel(
-            "Facebook Reels • Keyword Auto-Reply • RT Dashboard • Auto-Backup 7 วัน"
-        )
-        self.lbl_hero_sub.setStyleSheet(
-            "color: #FDE047; font-size: 12.5px; font-weight: 600; background: transparent;"
-        )
-        left_col.addWidget(self.lbl_hero_sub)
 
         # Action pills row ("รายละเอียดแพตช์" + "ตรวจแพตช์")
         pill_row = QHBoxLayout()
@@ -823,13 +794,11 @@ class LauncherWindow(QMainWindow):
         )
         self.btn_show_notes.clicked.connect(self.open_patch_notes_dialog)
 
-        self.btn_check = QPushButton("  ตรวจแพตช์ใหม่")
-        self.btn_check.setIcon(ui_icons.svg_icon("refresh", "#E2E8F0", 13))
-        self.btn_check.setIconSize(QSize(13, 13))
+        self.btn_check = QPushButton("ตรวจแพตช์ใหม่")
         self.btn_check.setCursor(Qt.PointingHandCursor)
         self.btn_check.setStyleSheet(
             "QPushButton { color: #E2E8F0; background-color: rgba(15,23,42,165); "
-            "border: 1px solid rgba(148,163,184,95); border-radius: 8px; padding: 5px 12px; font-size: 12px; }"
+            "border: 1px solid rgba(148,163,184,95); border-radius: 8px; padding: 5px 14px; font-size: 12px; }"
             "QPushButton:hover { background-color: rgba(51,65,85,200); border-color: #E2E8F0; }"
         )
         self.btn_check.clicked.connect(self.check_for_updates)
@@ -853,7 +822,7 @@ class LauncherWindow(QMainWindow):
         fc_lay.setContentsMargins(16, 11, 16, 11)
         fc_lay.setSpacing(3)
 
-        self.lbl_feat_tag = QLabel("PATCH HIGHLIGHT  •  SHA-256 VERIFIED")
+        self.lbl_feat_tag = QLabel("PATCH HIGHLIGHT")
         self.lbl_feat_tag.setStyleSheet(
             "color: #FDE047; font-size: 10px; font-weight: 700; background: transparent; border: none;"
         )
@@ -996,7 +965,6 @@ class LauncherWindow(QMainWindow):
             ("link", "เปิดคู่มือการใช้งาน (.txt)", self.open_manual_file),
             ("refresh", "ตรวจแพตช์ใหม่ทันที", self.check_for_updates),
             ("comment", "ดูบันทึกการอัปเดตทั้งหมด", self.open_patch_notes_dialog),
-            ("pages", "เปิดโฟลเดอร์ติดตั้ง", self.open_install_folder),
         ):
             rb = QPushButton()
             rb.setFixedSize(34, 34)
@@ -1044,9 +1012,7 @@ class LauncherWindow(QMainWindow):
         prog_box.addWidget(self.progress_bar)
         bottom_row.addLayout(prog_box, 1)
 
-        self.btn_update = QPushButton("  อัปเดตแพตช์")
-        self.btn_update.setIcon(ui_icons.svg_icon("refresh", "#FFFFFF", 16))
-        self.btn_update.setIconSize(QSize(16, 16))
+        self.btn_update = QPushButton("อัปเดตแพตช์")
         self.btn_update.setCursor(Qt.PointingHandCursor)
         self.btn_update.setFixedHeight(48)
         self.btn_update.setMinimumWidth(168)
@@ -1059,9 +1025,7 @@ class LauncherWindow(QMainWindow):
         )
         self.btn_update.clicked.connect(self.start_or_cancel_update)
 
-        self.btn_launch = QPushButton("  เข้าใช้งานโปรแกรม")
-        self.btn_launch.setIcon(ui_icons.svg_icon("send", "#111827", 18))
-        self.btn_launch.setIconSize(QSize(18, 18))
+        self.btn_launch = QPushButton("เข้าใช้งานโปรแกรม")
         self.btn_launch.setCursor(Qt.PointingHandCursor)
         self.btn_launch.setFixedSize(218, 50)
         self.btn_launch.setStyleSheet(
@@ -1237,7 +1201,6 @@ class LauncherWindow(QMainWindow):
         is_newer = (not exe_exists) or updater.is_newer_version(mf.version, local_ver)
         self._update_available = is_newer
 
-        self.lbl_version_pill.setText(f"  VERSION {mf.version}  •  STUDIO UPDATE  ")
         self._canvas.set_chip_version(f"LIVE STUDIO v{mf.version}")
         self.lbl_remote_ver.setText(f"เซิร์ฟเวอร์: v{mf.version}")
         if mf.released_at:
@@ -1272,7 +1235,7 @@ class LauncherWindow(QMainWindow):
                 self.lbl_feat_desc.setText(
                     f"ชุดติดตั้งครบ {len(mf.files)} ไฟล์ ({_format_bytes(total_size)}) พร้อมตรวจ SHA-256 อัตโนมัติ"
                 )
-                self.btn_update.setText(f"  ติดตั้ง v{mf.version}")
+                self.btn_update.setText(f"ติดตั้ง v{mf.version}")
                 self.lbl_progress_status.setText(
                     f"พร้อมดาวน์โหลดติดตั้ง v{mf.version} ({len(mf.files)} ไฟล์)"
                 )
@@ -1283,7 +1246,7 @@ class LauncherWindow(QMainWindow):
                 self.lbl_feat_desc.setText(
                     f"อัปเดต {len(mf.files)} ไฟล์ ({_format_bytes(total_size)}) • ข้อมูลเพจและฐานข้อมูลเดิมอยู่ครบ 100%"
                 )
-                self.btn_update.setText(f"  อัปเดตเป็น v{mf.version}")
+                self.btn_update.setText(f"อัปเดตเป็น v{mf.version}")
                 self.lbl_progress_status.setText(
                     f"พร้อมอัปเดตเป็น v{mf.version}  •  ในเครื่อง: v{local_ver}"
                 )
@@ -1295,7 +1258,7 @@ class LauncherWindow(QMainWindow):
             self.lbl_feat_desc.setText(
                 "กดปุ่มสีเหลือง 'เข้าใช้งานโปรแกรม' เพื่อเริ่มใช้งานได้ทันที หรือกดซ่อมแซมไฟล์หากต้องการ"
             )
-            self.btn_update.setText("  ซ่อมแซมไฟล์")
+            self.btn_update.setText("ซ่อมแซมไฟล์")
             self.btn_update.setEnabled(True)
             self.lbl_progress_status.setText(f"เวอร์ชัน v{local_ver} เป็นเวอร์ชันล่าสุดแล้ว พร้อมเข้าใช้งาน!")
             self.progress_bar.setValue(100)
@@ -1319,7 +1282,7 @@ class LauncherWindow(QMainWindow):
         self._is_downloading = True
         self.btn_check.setEnabled(False)
         self.btn_launch.setEnabled(False)
-        self.btn_update.setText("  ยกเลิกการอัปเดต")
+        self.btn_update.setText("ยกเลิกการอัปเดต")
         self.progress_bar.setValue(0)
         self.lbl_status_badge.setText(f"กำลังโหลดแพตช์ v{mf.version}…")
         self.lbl_progress_status.setText(f"เริ่มดาวน์โหลดแพตช์ v{mf.version}…")
@@ -1356,7 +1319,7 @@ class LauncherWindow(QMainWindow):
             self._cancel_event = None
             self._update_available = False
             self.btn_check.setEnabled(True)
-            self.btn_update.setText("  ซ่อมแซมไฟล์")
+            self.btn_update.setText("ซ่อมแซมไฟล์")
             self.btn_update.setEnabled(True)
             self.progress_bar.setValue(100)
             self.lbl_status_badge.setText(f"อัปเดตเป็น v{mf.version} สำเร็จ!")
@@ -1373,7 +1336,7 @@ class LauncherWindow(QMainWindow):
             self._is_downloading = False
             self._cancel_event = None
             self.btn_check.setEnabled(True)
-            self.btn_update.setText(f"  อัปเดตเป็น v{mf.version}")
+            self.btn_update.setText(f"อัปเดตเป็น v{mf.version}")
             self.btn_update.setEnabled(True)
             self.lbl_status_badge.setText("อัปเดตไม่สำเร็จ")
             self.lbl_progress_status.setText(err_msg)
